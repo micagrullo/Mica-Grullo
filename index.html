@@ -56,8 +56,7 @@ code{word-break:break-all;background:var(--surface2);color:var(--brand);padding:
 .dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;margin-top:2px}
 .dot.red{background:var(--danger)}.dot.orange{background:var(--warn)}.dot.green{background:var(--ok)}
 
-/* --- Versione prova «3 secondi» (31/12/2026, reversibile) --- */
-.prova-badge{display:inline-block;background:var(--brand);color:var(--on-brand);font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+/* --- Layout «3 secondi» definitivo (approvato da Manuel il 31/12/2026) --- */
 .claim{font-size:clamp(44px,11vw,64px);font-weight:900;letter-spacing:-1.5px;line-height:1.0;margin:14px 0 10px}.claim .y{color:var(--brand)}
 .one{color:var(--muted);font-size:19px;line-height:1.45;margin:0 0 20px}
 .btn-download{min-height:76px;font-size:24px;border-radius:18px;box-shadow:0 10px 0 #8a7200}
@@ -80,16 +79,14 @@ code{word-break:break-all;background:var(--surface2);color:var(--brand);padding:
 .oc-green{background:#06240F;border-color:var(--ok)}.oc-green .shape,.oc-green .word{color:var(--ok)}
 .oc-orange{background:#2A1600;border-color:var(--warn)}.oc-orange .shape,.oc-orange .word{color:var(--warn)}
 .oc-red{background:#2B0505;border-color:var(--danger)}.oc-red .shape,.oc-red .word{color:var(--danger)}
-.rollback{border:2px dashed var(--line);border-radius:18px;padding:16px 18px;margin:22px 0;text-align:center}
 </style></head><body><main>
 <div class="stripes" aria-hidden="true"></div>
 
 <section class="page" id="p-welcome">
-<span class="prova-badge">Versione prova</span>
 <div class="claim">Non farti<br><span class="y">rimorchiare.</span></div>
 <p class="one">Appena spegni l'auto, controlla la via e ti avvisa con una notifica solo se la pulizia strade è entro 24 ore.</p>
-<button class="btn btn-download" onclick="downloadApk('prova')">⬇️ Scarica gratis</button>
-<p class="small center" id="dlmsg-prova"></p>
+<button class="btn btn-download" onclick="downloadApk()">⬇️ Scarica gratis</button>
+<p class="small center" id="dlmsg"></p>
 <div class="free">Android e iPhone · nessun account · nessun costo</div>
 <div class="mini-phone" aria-hidden="true">
 <button class="hero-btn" tabindex="-1"><span class="pin">📍</span><span class="big">Ho parcheggiato qui</span></button>
@@ -101,11 +98,6 @@ code{word-break:break-all;background:var(--surface2);color:var(--brand);padding:
 <div class="step3"><span class="ic">📍</span><b>3 · Parcheggia</b><span>Ti avvisiamo noi, solo se serve.</span></div>
 </div>
 <button class="btn secondary" onclick="showPhoneChoice()">Inizia la configurazione</button>
-<div class="rollback">
-<p class="small" style="margin:0 0 10px">Questa è una <strong>versione prova</strong> della nuova grafica. Non ti piace? Torna alla precedente:</p>
-<button class="btn secondary" onclick="downloadApk('precedente')">Scarica la versione precedente (3.0)</button>
-<p class="small" id="dlmsg-precedente"></p>
-</div>
 </section>
 
 <section class="page" id="p-choice">
@@ -6658,7 +6650,7 @@ const STEPS_IPHONE=[
 const STEPS_ANDROID=[
 ['⬇️','Scarica e installa',[
  'Tocca "Scarica l\'app Android" qui sotto. Se richiesto, tocca Scarica comunque.',
- 'Apri il download e tocca mica-grullo-3.1-prova.apk.',
+ 'Apri il download e tocca mica-grullo-3.1.apk.',
  'Se richiesto, consenti l\'installazione da questa fonte. Play Protect: Altre informazioni > Installa comunque.',
  'Tocca Apri, poi Inizia.']],
 ['🔔','Notifiche, Bluetooth, auto',[
@@ -6688,13 +6680,12 @@ function renderStep(){const steps=activeSteps(),s=steps[step];
  $('nextbtn').textContent=step===steps.length-1?'Fatto':'Avanti';
  let extra='';
  if(activePhone==='iphone'&&step===3)extra='<div class="card"><div><p><code id="tpl">'+baseUrl+'?lat=[Latitudine]&amp;lon=[Longitudine]&amp;auto=1&amp;src=iphone</code></p><button class="btn secondary" onclick="copyTpl()">Copia il modello</button></div></div>';
- if(activePhone==='android'&&step===0)extra='<button class="btn btn-download" onclick="downloadApk(\'prova\')">⬇️ Scarica l\'app Android (prova)</button><p class="small center" id="dlmsg-prova"></p><button class="btn secondary" onclick="downloadApk(\'precedente\')">Versione precedente (3.0)</button><p class="small center" id="dlmsg-precedente"></p>';
+ if(activePhone==='android'&&step===0)extra='<button class="btn btn-download" onclick="downloadApk()">⬇️ Scarica l\'app Android</button><p class="small center" id="dlmsg"></p>';
  $('stepextra').innerHTML=extra;}
 
-function downloadApk(which){
- const prova=which!=='precedente';
- const file=prova?'mica-grullo-3.1-prova.apk':'mica-grullo-3.0.apk';
- const m=document.getElementById(prova?'dlmsg-prova':'dlmsg-precedente')||document.getElementById('dlmsg');
+function downloadApk(){
+ const file='mica-grullo-3.1.apk';
+ const m=document.getElementById('dlmsg');
  if(m)m.textContent='Preparo il download…';
  fetch(file+'.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
   const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
