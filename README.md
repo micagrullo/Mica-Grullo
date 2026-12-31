@@ -7,10 +7,12 @@ Pagina web per la pulizia strade a Firenze: appena spegni l'auto, il telefono co
 - Dati: dataset ufficiale Comune di Firenze / Alia "Pulizia Strade", licenza CC BY-NC-SA 4.0.
 - Nessun account, nessun costo, nessun tracciamento, nessun dato inviato a server: posizione e scelte restano sul telefono.
 - Strumento informativo gratuito: la segnaletica sul posto, anche temporanea, prevale sempre; nessuna garanzia di assenza di multe o rimozioni.
-- Android: dalla pagina, percorso Android, pulsante "Scarica l'app Android" (file mica-grullo-3.0.apk, versione 3.0). iPhone: automatismo con Comandi Rapidi dalla stessa pagina.
+- Android: dalla pagina, pulsante "Scarica gratis" (file mica-grullo-3.1-prova.apk, versione prova 3.1 grafica «3 secondi», reversibile: dalla pagina si scarica anche la versione precedente 3.0). iPhone: automatismo con Comandi Rapidi dalla stessa pagina.
 
 ## Proprietà
 
 © 2026 Mica Grullo. Nome Mica Grullo, icona, testi, grafica e codice riservati: nessuna licenza di riuso, copia, modifica o distribuzione senza permesso scritto. Vedi [NOTICE.md](NOTICE.md). I dati Comune di Firenze / Alia restano soggetti alla licenza CC BY-NC-SA 4.0.
 
 - Grafica «Nero e giallo» (kit Mica Lab, direzione D approvata da Manuel il 31 dicembre 2026): giallo segnale solo brand, esito entro 24 ore arancio, ogni esito colore + forma + parola.
+
+- Versione prova «3 secondi» (31 dicembre 2026, approvata da Manuel in formato prova con ritorno alla precedente): pulsante protagonista enorme «Ho parcheggiato qui», esiti a tutto schermo Verde/Arancio/Rosso, hero «Non farti rimorchiare», installazione in 3 passi. Backup completo della 3.0 e istruzioni di ripristino in locale (backup-pre-prova-3secondi).
